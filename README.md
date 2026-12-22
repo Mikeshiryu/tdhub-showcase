@@ -1,12 +1,12 @@
-<a href="https://mikeshiryu.github.io/tdhub-showcase/demo/"><img src="./assets/readme/capa.png" width="100%" alt="T&amp;D Hub. Todo treinamento com dono, prazo e resultado"></a>
+<a href="https://mikeshiryu.github.io/tdhub-showcase/demo/"><img src="./assets/readme/capa.png" width="100%" alt="T&amp;D Hub. O painel que eu queria ter no treinamento"></a>
 
 # T&D Hub
 
-O gestor pede, eu planejo, aplico e mostro o resultado no mesmo lugar. O relatório do trimestre sai pronto, com prazo cumprido, horas de aula e satisfação.
+Eu cuido dos treinamentos do chatPro e fiz este sistema para mim primeiro. O gestor faz o pedido por ali, eu acompanho prazo e turma, e no fim do trimestre o relatório já está montado.
 
-**[Abrir a demonstração](https://mikeshiryu.github.io/tdhub-showcase/demo/)** | [A história no site](https://mikeshiryu.github.io/projetos/td-hub/)
+**[Abrir a demonstração](https://mikeshiryu.github.io/tdhub-showcase/demo/)** | [Ler sobre ele no site](https://mikeshiryu.github.io/projetos/td-hub/)
 
-Sistema do chatPro, onde trabalho. O código é da empresa e fica fechado. A demonstração usa dados fictícios.
+Fiz este sistema no chatPro, onde eu trabalho. O código é da empresa e fica fechado, então aqui você encontra a demonstração, com dados inventados.
 
 <a href="https://mikeshiryu.github.io/tdhub-showcase/demo/"><img src="./assets/readme/demo.gif" width="100%" alt="Demonstração em movimento: T&amp;D Hub, com dados fictícios"></a>
 
@@ -19,19 +19,19 @@ Sistema do chatPro, onde trabalho. O código é da empresa e fica fechado. A dem
   </picture>
 </p>
 
-## Decisões técnicas
+## Por que eu fiz assim
 
-| Escolhi | Em vez de | Porque |
-|---|---|---|
-| Quem respondeu numa tabela, o que foi respondido em outra | Esconder o nome só na tela | Sem coluna ligando as duas, não existe o que vazar |
-| Conferir o mínimo de três respostas no banco | Conferir na tela | Qualquer acesso passa pela mesma regra |
-| Guardar a data da turma como dia de calendário | Data com hora e fuso | Dia 10 é dia 10 em toda tela e em todo relatório |
-| Desenhar a prova em CSS de impressão | Biblioteca de PDF | O navegador já imprime, e a margem segura tem teste |
-| Duas versões da camada de dados, exemplo e produção | Tela falando direto com o banco | Dá para abrir o sistema e testar cada papel sem conta |
+O que mais me preocupava era a pesquisa anônima. Eu podia só esconder o nome na tela, mas o dado continuaria no banco. Preferi separar em duas tabelas, uma com quem respondeu e outra com as respostas, sem nenhuma coluna que ligue as duas. O mínimo de três respostas também é conferido no banco, então vale para qualquer tela que eu fizer depois.
 
-## Um pedaço por dentro
+A data da turma eu guardo como dia de calendário, sem hora. Com hora e fuso no meio, a turma do dia 10 pode acabar aparecendo no dia 9, e aí o relatório vai junto.
 
-A regra das três respostas cabe em uma função. Com duas respostas, a consulta volta vazia.
+Para a prova impressa dava para usar uma biblioteca de PDF, mas seria mais uma coisa para manter, e o navegador já imprime bem. Fiz em CSS e deixei um teste cuidando da margem.
+
+Os dados têm duas versões, uma de exemplo e outra de produção. Assim eu consigo abrir o sistema e testar como administrador, treinador ou gestor sem precisar de conta.
+
+## Um pedaço do código
+
+É esta função que segura o resultado da pesquisa. Com duas respostas ela volta vazia, e a partir da terceira mostra a média.
 
 ```sql
 create function resultado(pesquisa uuid)
@@ -45,9 +45,9 @@ as $$
 $$;
 ```
 
-Exemplo escrito para este README. O código do sistema é fechado.
+Escrevi este exemplo só para o README, já que o código do sistema é fechado.
 
-## Do que é feito
+## O que eu usei
 
 | Peça | Onde entra |
 |---|---|
@@ -60,17 +60,17 @@ Exemplo escrito para este README. O código do sistema é fechado.
 <summary><b>Ver as telas</b></summary>
 <br>
 
-| <img src="./assets/readme/tela-relatorios.png" width="100%" alt="O trimestre pronto para mostrar à gestão"> | <img src="./assets/readme/tela-turmas.png" width="100%" alt="Cada turma com conclusão, engajamento e pontos"> |
+| <img src="./assets/readme/tela-relatorios.png" width="100%" alt="O relatório do trimestre, do jeito que a gestão recebe"> | <img src="./assets/readme/tela-turmas.png" width="100%" alt="Como cada turma está indo"> |
 |---|---|
-| O trimestre pronto para mostrar à gestão | Cada turma com conclusão, engajamento e pontos |
+| O relatório do trimestre, do jeito que a gestão recebe | Como cada turma está indo |
 
-| <img src="./assets/readme/tela-inicio.png" width="100%" alt="O dia começa pelo que vence primeiro"> | <img src="./assets/readme/tela-demandas.png" width="100%" alt="Pedidos com prazo e horas registradas"> |
+| <img src="./assets/readme/tela-inicio.png" width="100%" alt="A primeira tela do dia, com o que vence antes no topo"> | <img src="./assets/readme/tela-demandas.png" width="100%" alt="Os pedidos, com o prazo e as horas de cada um"> |
 |---|---|
-| O dia começa pelo que vence primeiro | Pedidos com prazo e horas registradas |
+| A primeira tela do dia, com o que vence antes no topo | Os pedidos, com o prazo e as horas de cada um |
 
-<img src="./assets/readme/tela-resultado.png" width="100%" alt="Reação, aprendizagem e retenção de cada turma">
+<img src="./assets/readme/tela-resultado.png" width="100%" alt="O que a turma achou e o quanto ela guardou depois">
 
-Reação, aprendizagem e retenção de cada turma
+O que a turma achou e o quanto ela guardou depois
 
 </details>
 
